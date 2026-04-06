@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferretería ROSITA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-gray-900 text-white p-4 flex flex-col md:flex-row md:justify-between items-center">
+  <h1 class="font-bold text-xl text-yellow-400">FERRETERÍA ROSITA</h1>
+  <div class="mt-2 md:mt-0 space-x-4">
+    <a href="index.html" class="hover:text-yellow-400">Inicio</a>
+    <a href="nosotros.html" class="hover:text-yellow-400">Nosotros</a>
+    <a href="productos.html" class="hover:text-yellow-400">Productos</a>
+    <a href="contactos.html" class="hover:text-yellow-400">Contactos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative">
+  <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232" 
+       class="w-full h-64 md:h-96 object-cover">
+  <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-white text-center">
+    <h2 class="text-2xl md:text-4xl font-bold">Todo para tu construcción 🔨</h2>
+    <p class="mt-2">Productos de alta Calidad y Al Mejor Precio🔨</p>
+  </div>
+</section>
+
+<!-- PRODUCTOS DESTACADOS -->
+<section class="p-5 md:p-10">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">Productos Destacados</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+    <div class="bg-white shadow rounded overflow-hidden">
+      <img src="https://www.cadena88.com/sites/default/files/content/nodes/consejos-y-trucos/image/77940/caracteristicas-de-un-taladro.jpg" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold">Taladro</h3>
+        <p class="text-gray-600">Alta potencia</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded overflow-hidden">
+      <img src="https://d3puay5pkxu9s4.cloudfront.net/curso/3945/800_imagen.jpg" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold">Pintura</h3>
+        <p class="text-gray-600">Gran variedad</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded overflow-hidden">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgs6uo05soOrLEVhh0ZsX37fN-dQ4Y33g6PQ&s" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold">Materiales</h3>
+        <p class="text-gray-600">Construcción segura</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded overflow-hidden">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMpMFJ9R2WHBpPMq3lAtqFTzUsTXSOVD00vw&s" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold">Materiales Electricos</h3>
+        <p class="text-gray-600">Construcción de Alta Calidad</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded overflow-hidden">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZbCiiocogx2fo3zg8s1ea0aDcOB_nkRtAaQ&s" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold">Juego de Llaves</h3>
+        <p class="text-gray-600">Alta Calidad</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded overflow-hidden">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzPc0luG_8pqLzrdNCBWsYQCmKluZNEIHiZg&s" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold">Tipos de tuberías de PVC para agua potable </h3>
+        <p class="text-gray-600">Construcción segura</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white text-center p-4">
+  © 2026 Ferretería ROSITA- Al Servicio del Pais
+</footer>
+
+</body>
+<script>
+let carrito = [];
+let total = 0;
+
+function agregarCarrito(nombre, precio) {
+  carrito.push({nombre, precio});
+  total += precio;
+
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  let lista = document.getElementById("lista-carrito");
+  lista.innerHTML = "";
+
+  carrito.forEach(producto => {
+    let li = document.createElement("li");
+    li.textContent = producto.nombre + " - Bs. " + producto.precio;
+    lista.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+</script>
+</html>

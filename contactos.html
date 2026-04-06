@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contactos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-gray-900 text-white p-4 flex flex-col md:flex-row md:justify-between items-center">
+  <h1 class="font-bold text-xl text-yellow-400">FERRETERÍA ROSITA</h1>
+  <div class="mt-2 md:mt-0 space-x-4">
+    <a href="index.html" class="hover:text-yellow-400">Inicio</a>
+    <a href="nosotros.html" class="hover:text-yellow-400">Nosotros</a>
+    <a href="productos.html" class="hover:text-yellow-400">Productos</a>
+    <a href="contactos.html" class="text-yellow-400">Contactos</a>
+  </div>
+</nav>
+
+<!-- CONTENIDO -->
+<section class="p-5 md:p-10 grid md:grid-cols-2 gap-8">
+
+  <!-- FORMULARIO -->
+  <div class="bg-white p-6 shadow rounded">
+    <h2 class="text-2xl font-bold mb-4 text-gray-800">Contáctanos</h2>
+
+    <form class="space-y-4">
+      <input type="text" placeholder="Nombre" class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-400">
+      <input type="email" placeholder="Correo" class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-400">
+      <textarea placeholder="Mensaje" class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+
+      <button class="bg-yellow-400 text-gray-900 w-full p-2 rounded font-bold hover:bg-yellow-500 transition">
+        Enviar mensaje
+      </button>
+    </form>
+  </div>
+
+  <!-- INFO -->
+  <div class="flex flex-col justify-center">
+    <h2 class="text-2xl font-bold mb-4 text-gray-800">Información</h2>
+
+    <p class="text-gray-600 mb-2">📍 Oruro - Bolivia</p>
+    <p class="text-gray-600 mb-2">📞 +591 76147496</p>
+    <p class="text-gray-600 mb-2">✉️ rosita.fereterria@gmail.com</p>
+
+    <img src="https://www.comandoconstrucciones.com/wp-content/uploads/2024/01/Ferreteria-1.jpg"
+         class="mt-6 rounded shadow h-60 object-cover">
+  </div>
+  <!-- MAPA -->
+   <h3 class="font-bold mt-6 text-gray-800">Nuestra ubicación</h3>
+<div class="mt-6">
+  <iframe
+    src="https://www.google.com/maps?q=Oruro,Bolivia&output=embed"
+    class="w-full h-64 rounded shadow"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white text-center p-4">
+  © 2026 Ferretería ROSITA- Al Servicio del Pais
+</footer>
+
+</body>
+<script>
+let carrito = [];
+let total = 0;
+
+function agregarCarrito(nombre, precio) {
+  carrito.push({nombre, precio});
+  total += precio;
+
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  let lista = document.getElementById("lista-carrito");
+  lista.innerHTML = "";
+
+  carrito.forEach(producto => {
+    let li = document.createElement("li");
+    li.textContent = producto.nombre + " - Bs. " + producto.precio;
+    lista.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+</script>
+</html>

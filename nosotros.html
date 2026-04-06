@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-gray-900 text-white p-4 flex flex-col md:flex-row md:justify-between items-center">
+  <h1 class="font-bold text-xl text-yellow-400">FERRETERÍA ROSITA</h1>
+  <div class="mt-2 md:mt-0 space-x-4">
+    <a href="index.html" class="hover:text-yellow-400">Inicio</a>
+    <a href="nosotros.html" class="text-yellow-400">Nosotros</a>
+    <a href="productos.html" class="hover:text-yellow-400">Productos</a>
+    <a href="contactos.html" class="hover:text-yellow-400">Contactos</a>
+  </div>
+</nav>
+
+<section class="p-5 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+
+  <!-- TEXTO -->
+  <div>
+    <h2 class="text-3xl font-bold text-gray-800 mb-4">Sobre Nosotros</h2>
+    <p class="text-yellow-500 font-bold mb-2">Con más de 10 años de experiencia</p>
+
+    <p class="text-gray-600 mb-4">
+      Ferretería ROSITA es una empresa comprometida con la venta de herramientas,
+      materiales de construcción y productos para el hogar, ofreciendo siempre
+      soluciones confiables para nuestros clientes.
+    </p>
+
+    <p class="text-gray-600 mb-4">
+      Contamos con una amplia variedad de productos que garantizan calidad,
+      durabilidad y eficiencia en cada proyecto, ya sea para uso doméstico
+      o profesional.
+    </p>
+
+    <p class="text-gray-600 mb-6">
+      Nuestro equipo está capacitado para brindarte asesoramiento personalizado,
+      ayudándote a elegir los mejores materiales según tus necesidades.
+    </p>
+
+    <!-- CARACTERISTICAS -->
+    <div class="grid sm:grid-cols-2 gap-4 mb-6">
+      <div class="bg-white p-4 shadow rounded">
+        <h3 class="font-bold text-yellow-500">✔ Calidad Garantizada</h3>
+        <p class="text-gray-600 text-sm">Productos resistentes y confiables</p>
+      </div>
+
+      <div class="bg-white p-4 shadow rounded">
+        <h3 class="font-bold text-yellow-500">✔ Buenos Precios</h3>
+        <p class="text-gray-600 text-sm">Accesibles para todos</p>
+      </div>
+
+      <div class="bg-white p-4 shadow rounded">
+        <h3 class="font-bold text-yellow-500">✔ Atención Personalizada</h3>
+        <p class="text-gray-600 text-sm">Te ayudamos a elegir mejor</p>
+      </div>
+
+      <div class="bg-white p-4 shadow rounded">
+        <h3 class="font-bold text-yellow-500">✔ Variedad de Productos</h3>
+        <p class="text-gray-600 text-sm">Todo en un solo lugar</p>
+      </div>
+    </div>
+
+    <!-- MISION Y VISION -->
+    <div class="space-y-3">
+      <div class="bg-white p-4 shadow rounded">
+        <h3 class="font-bold text-yellow-500">✔ Misión</h3>
+        <p class="text-gray-600">
+          Brindar productos de alta calidad para la construcción, satisfaciendo
+          las necesidades de nuestros clientes con excelencia.
+        </p>
+      </div>
+
+      <div class="bg-white p-4 shadow rounded">
+        <h3 class="font-bold text-yellow-500">✔ Visión</h3>
+        <p class="text-gray-600">
+          Ser la ferretería líder en la región, reconocida por su calidad,
+          innovación y servicio al cliente.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- IMAGEN -->
+  <div>
+    <img src="https://www.comandoconstrucciones.com/wp-content/uploads/2024/01/Ferreteria-1.jpg"
+         class="rounded shadow w-full h-80 object-cover">
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white text-center p-4">
+  © 2026 Ferretería ROSITA- Al Servicio del Pais
+</footer>
+
+</body>
+<script>
+let carrito = [];
+let total = 0;
+
+function agregarCarrito(nombre, precio) {
+  carrito.push({nombre, precio});
+  total += precio;
+
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  let lista = document.getElementById("lista-carrito");
+  lista.innerHTML = "";
+
+  carrito.forEach(producto => {
+    let li = document.createElement("li");
+    li.textContent = producto.nombre + " - Bs. " + producto.precio;
+    lista.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+</script>
+</html>

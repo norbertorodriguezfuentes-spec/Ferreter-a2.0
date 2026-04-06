@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <!-- NAVBAR -->
+<nav class="bg-gray-900 text-white p-4 flex flex-col md:flex-row md:justify-between items-center">
+  <h1 class="font-bold text-xl text-yellow-400">FERRETERÍA ROSITA</h1>
+  <div class="mt-2 md:mt-0 space-x-4">
+    <a href="index.html" class="hover:text-yellow-400">Inicio</a>
+    <a href="nosotros.html" class="hover:text-yellow-400">Nosotros</a>
+    <a href="productos.html" class="text-yellow-400">Productos</a>
+    <a href="contactos.html" class="hover:text-yellow-400">Contactos</a>
+  </div>
+</nav>
+<div class="fixed top-20 right-5 bg-white shadow-lg p-4 rounded w-64">
+  <h2 class="font-bold text-lg mb-2">🛒 Carrito</h2>
+
+  <ul id="lista-carrito" class="text-sm mb-2 max-h-40 overflow-y-auto"></ul>
+
+  <p class="font-bold">Total: Bs. <span id="total">0</span></p>
+</div>
+
+<nav class="bg-gray-900 text-white p-4 text-center font-bold text-yellow-400">
+  FERRETERÍA ROSITA
+</nav>
+
+<section class="p-5 md:p-10">
+  <h2 class="text-2xl font-bold mb-6">Catalogo</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+    <!-- CARD -->
+<div class="bg-white shadow rounded overflow-hidden p-3">
+ <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ775XAQ0Kg5XchWWEjWTYRqhVMGiSyFh8j_w&s" class="w-full h-32 object-cover">
+
+  <div class="p-3 font-bold">Herramientas Manuales</div>
+  <p class="text-gray-600">Bs. 150</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 150)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+<div class="bg-white shadow rounded overflow-hidden p-3">
+ <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3lX-zWJHkRtHJUFo7j2OwJN4haQStPkEd8A&s" class="w-full h-32 object-cover">
+
+    <div class="p-3 font-bold">Herramientas Eléctricas</div>
+    <p class="text-gray-600">Bs. 70</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 70)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+<div class="bg-white shadow rounded overflow-hidden p-3">
+ <img src="https://unidiesel.com.mx/uni_up/2014/01/pernos-tornilleria.jpg" class="w-full h-32 object-cover">
+
+    <div class="p-3 font-bold">Tornillería</div>
+    <p class="text-gray-600">Bs. 50</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 50)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+<div class="bg-white shadow rounded overflow-hidden p-3">
+<img src="https://reinarsa.com/wp-content/uploads/2017/10/Materiales1.jpg" class="w-full h-32 object-cover">
+
+    <div class="p-3 font-bold">Construcción</div>
+    <p class="text-gray-600">Bs. 150</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 150)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+<div class="bg-white shadow rounded overflow-hidden p-3">
+<img src="https://pvcdemonterrey.com.mx/home/wp-content/themes/BC/imgproductos/TUBERIA-Y-CONEXIONES-PVC-SANITARIO/TUBERIA-Y-CONEXIONES-PVC-SANITARIO.jpg" class="w-full h-32 object-cover">
+
+    <div class="p-3 font-bold">Tubos de agua</div>
+    <p class="text-gray-600">Bs. 30</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 30)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+<div class="bg-white shadow rounded overflow-hidden p-3">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL8xaH0s-eTGmLLbkCmXuQQbEa_luQH70RwA&s" class="w-full h-32 object-cover">
+
+    <div class="p-3 font-bold">Fierros</div>
+    <p class="text-gray-600">Bs. 80</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 80)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+<div class="bg-white shadow rounded overflow-hidden p-3">
+<img src="https://ferreco.com/modules/hiblog/views/img/upload/original/924b3abf3c8d635aeb11169a5dd67eaf.jpg" class="w-full h-32 object-cover">
+
+    <div class="p-3 font-bold">Repuestos</div>
+    <p class="text-gray-600">Bs. 25</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 25)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+<div class="bg-white shadow rounded overflow-hidden p-3">
+<img src="https://zmscable.es/wp-content/uploads/2022/08/Cable-de-Construccion.jpg" class="w-full h-32 object-cover">
+
+    <div class="p-3 font-bold">Cables para Construcción</div>
+    <p class="text-gray-600">Bs. 100</p>
+
+  <button onclick="agregarCarrito('Herramientas Manuales', 100)" 
+    class="bg-yellow-400 w-full mt-2 p-2 rounded font-bold hover:bg-yellow-500">
+    Agregar
+  </button>
+</div>
+
+
+  </div>
+</section>
+
+</body>
+<script>
+let carrito = [];
+let total = 0;
+
+function agregarCarrito(nombre, precio) {
+  carrito.push({nombre, precio});
+  total += precio;
+
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  let lista = document.getElementById("lista-carrito");
+  lista.innerHTML = "";
+
+  carrito.forEach(producto => {
+    let li = document.createElement("li");
+    li.textContent = producto.nombre + " - Bs. " + producto.precio;
+    lista.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+function actualizarCarrito() {
+  let lista = document.getElementById("lista-carrito");
+  lista.innerHTML = "";
+
+  carrito.forEach((producto, index) => {
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+      ${producto.nombre} - Bs. ${producto.precio}
+      <button onclick="eliminarProducto(${index})" class="text-red-500 ml-2">❌</button>
+    `;
+
+    lista.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+
+function eliminarProducto(index) {
+  total -= carrito[index].precio;
+  carrito.splice(index, 1);
+  actualizarCarrito();
+}
+</script>
+</html>
